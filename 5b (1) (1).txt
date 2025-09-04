@@ -1,0 +1,184 @@
+clase 1.
+rgraphgalleryp
+
+install.packages("ggplot2")
+library(ggplot2)
+View(msleep)
+dim(sleep)
+str(msleep)
+names(msleep)
+?msleep
+?ggplot
+summary(msleep)
+msleep$sleep_total
+st=msleep$sleep_total
+st
+mean(st)
+max(st)
+min(st)
+sd(st)
+var(st)
+quantile(st)
+sum(st)
+sum(st>8)
+?mean
+boxplot(st)
+p<-ggplot(msleep,aes(x=sleep_total))
+p<-ggplot(msleep,aes(x=sleep_total))+geom_histogram()
+p+theme_dark()
+st=p+geom_histogram(binwindth=5,aes(fill=..count..))+theme_dark()+scale_fill_gradient(low="red",high="yellow")
+rem=ggplot(msleep,aes(x=sleep_rem))+geom_histogram()
+sr<-rem+geom_histogram(binwindth=5,aes(fill=..count..))+theme_dark()+scale_fill_gradient(low="red",high="yellow")
+aw=ggplot(msleep,aes(x=awake))+geom_histogram()
+awa<-sr<-aw+geom_histogram(binwindth=5,aes(fill=..count..))+theme_dark()+scale_fill_gradient(low="red",high="yellow")
+bo<-ggplot(msleep,aes(x=bodywt))+geom_histogram()
+body<-bo+geom_histogram(binwindth=5,aes(fill=..count..))+theme_dark()+scale_fill_gradient(low="red",high="yellow")
+barplot(table(msleep$vore))
+vore=msleep$vore
+tvore=table(msleep$vore)
+
+2nd class
+install.packages("ggpubr")
+library(ggpubr)
+set.seed(1234)
+my_data <- data.frame(name = paste0(rep("M_", 10), 1:10),weight = round(rnorm(10, 20, 2), 1))
+summary(my_data$weight)
+ggboxplot(my_data$weight,ylab = "Weight (g)", xlab = FALSE,ggtheme = theme_minimal())
+shapiro.test(my_data$weight) # => p-value = 0.6993
+ggqqplot(my_data$weight, ylab = "Men's weight",
+         ggtheme = theme_minimal())
+res <- t.test(my_data$weight)
+res
+res <- t.test(my_data$weight, mu = 25)
+res
+t.test(my_data$weight, mu = 25,
+              alternative = "less")
+t.test(my_data$weight, mu = 25,
+              alternative = "greater")
+res$p.value
+res$estimate
+res$conf.int
+
+
+t=-120,gl40, p.value= 0.01
+
+
+install.packages("BayesFactor")
+library(BayesFactor)
+str(my_data)
+class(my_data)
+write.csv(my_data,"my_data.csv")
+setwd("C:/Users/Alumno 25-B/Desktop")
+library(readr)
+my_data <- read_csv("my_data.csv")
+ttestBF(formula=weight ~ name,data=my_data)
+
+clase 3
+
+actividad_enzimatica <- c(121.5, 118.9, 124.3, 120.8, 119.7, 122.1, 123.5, 117.9, 121.2, 120.3,  118.6, 122.8, 119.8, 124.1, 121.9, 120.6, 119.4, 123.1, 118.8, 121.7,  122.4, 120.1, 119.9, 123.0, 121.0)
+str(actividad_enzimatica)
+class(actividad_enzimatica)
+length(actividad_enzimatica)
+mean(actividad_enzimatica)
+sd(actividad_enzimatica)
+df=as.data.frame(actividad_enzimatica)
+class(df)
+
+box->boxplot(df$actividad_enzimatica,
+        main = "Boxplot de Actividad Enzimática",
+        ylab = "Actividad Enzimática",
+        col = "lightblue",
+        border = "darkblue")
+ggplot(df, aes(x = "", y = actividad_enzimatica)) +
+  geom_boxplot(fill = "skyblue", color = "darkblue") +
+  labs(title = "Boxplot de Actividad Enzimática",
+       y = "Actividad Enzimática",
+       x = "") +
+  theme_minimal()+geom_jitter()
+
+shapiro.test(actividad_enzimatica)
+qqnorm(actividad_enzimatica)
+qqline(actividad_enzimatica, col="red")
+t.test(actividad_enzimatica,mu=120)
+t.test(actividad_enzimatica)
+
+con n=25d~0.016 -> efecto medio(regla:.2 pequeño,.5 medio,.8grande)
+
+n<-length(actividad_enzimatica)
+t_obs<-3.0805
+d<-t_obs/sqrt(n)
+d
+t_obs2<-340.36
+d2<-t_obs2/sqrt(n)
+d2
+
+Reducción log10 de UFC
+
+log_actividad <- log10(actividad_enzimatica)
+log_actividad
+ttestBF(log_actividad, mu=0, nullInterval=c(0,Inf))
+shapiro.test(log_actividad)
+qqnorm(log_actividad)
+qqline(log_actividad, col="red")
+t.test(log_actividad,mu=0, alternative = "greater")
+ttestBF(x=actividad_enzimatica,mu=120)
+
+
+Clase 4
+
+setwd("C:/Users/Alumno 25-B/Downloads")
+library(readr)
+Libro1 <- read_csv("C:/Users/Alumno 25-B/Downloads/Libro1.csv")
+View(Libro1)
+install.packages("car")
+library(car)
+var.test(Libro1$Amarillas,Libro1$Blancas)
+ggplot(Libro1)+aes(x=Amarillas,y=Blancas)+ geom_boxplot()+theme_minimal()
+ggplot(Libro1)+aes(x=Amarillas)+ geom_boxplot()+theme_minimal()
+ggplot(Libro1)+aes(x=Blancas)+ geom_boxplot()+theme_minimal()
+test=t.test(Libro1$Amarillas,Libro1$Blancas, var=TRUE)
+test
+test=t.test(Libro1$Amarillas,Libro1$Blancas, var=TRUE, alternative="greater")
+test
+test=t.test(Libro1$Amarillas,Libro1$Blancas, var=TRUE, alternative="less")
+test
+test=t.test(Libro1$Amarillas,Libro1$Blancas, var=FALSE)
+test
+install.packages("ggstatsplot")
+library(ggstatsplot)
+library(readr)
+Libro2 <- read_csv("Libro2.csv")
+
+Clase 5
+install.packages("tidyverse")
+library(tidyverse)
+View(sunny_30)
+str(sunny_30)
+dat1<-data.frame(sunny_30)
+dat1
+dat_ggplot <- data.frame(value = sunny_30$value, sample =sunny_30$group)
+dat_ggplot
+library(ggplot2)
+ggplot(dat_ggplot) + aes(x = sample, y = value) + geom_boxplot() + theme_minimal()
+boxplot(value ~ sample, data = dat_ggplot)
+install.packages("car")
+library(car)
+dat2<- data.frame(values = dat1$value, group = factor(dat1$group))
+print(dat2)
+levene_result <- leveneTest(values ~ group, data = dat2)
+levene_result
+qqnorm(sunny_30$value)
+qqline(sunny_30$value,col="red")
+qqline
+t.test(dat2$value~dat2$group, data=dat2,var.equal=TRUE)
+t.test(dat2$value~dat2$group, data=dat2,var.equal=TRUE, alternative="greater")
+install.packages("ggstatsplot")
+library(ggstatsplot)
+ggbetweenstats(
+  data = dat2,
+  x = group,
+  y = values,
+  plot.type = "box", 
+  type = "parametric", 
+  var.equal = TRUE, 
+  centrality.plotting = TRUE) 
